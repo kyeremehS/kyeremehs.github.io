@@ -5,7 +5,6 @@ export const personalInfo = {
   tagline: "research engineer, ml practitioner, builder",
   email: "affum3331@gmail.com",
   bio: "building products, designing, scaling and learning.",
-  currentWork: "stealth",
 };
 
 export const socialLinks = {
@@ -43,21 +42,10 @@ export const stints = [
 
 export const research = [
   {
-    title: "Applied machine learning for real-world problem solving",
-    collaborator: "Dr. Example Name",
-    url: "#",
-  },
-  {
-    title: "Data-driven decision making and analytics",
-    collaborator: "Dr. Another Name",
-    url: "#",
-    prefix: "faculty - ",
-  },
-  {
-    title: "Machine learning model development and deployment",
-    collaborator: "example@university.edu",
-    url: "mailto:example@university.edu",
-    prefix: "",
+    title:
+      "Comparing Layer Normalization and Dynamic Tanh (DyT) in Transformer encoders",
+    url: "https://github.com/kyeremehS/transformer-encoder",
+    linkText: "code",
   },
 ];
 
@@ -80,45 +68,53 @@ export const skills = [
 
 export const projects = [
   {
-    name: "End-to-End Text Summarization Pipeline",
-    url: "https://github.com/kyeremehS/end-to-end-text-summarization",
+    name: "Regulus",
+    url: "https://github.com/kyeremehS/regulus",
+    live: "https://regulus-woad.vercel.app/",
     description:
-      "Built text summarization models using Hugging Face Transformers and PyTorch. Conducted feature engineering with NLTK and spaCy. Deployed on AWS (Lambda & EC2) with Hugging Face Inference API.",
+      "Regulus answers questions about Ghana tax and business regulation (for example, VAT registration, corporate income tax, company incorporation, and employer obligations).",
   },
   {
-    name: "LLM Fine-tuning with TRL & Unsloth",
-    url: "https://github.com/kyeremehS/finetuning-snippet",
+    name: "Speech",
+    url: "https://github.com/kyeremehS/Speech",
+    live: "https://speech-ten-kappa.vercel.app",
     description:
-      "Fine-tuned large language models using TRL and Unsloth for efficient training. Applied techniques like LoRA and QLoRA for parameter-efficient fine-tuning.",
+      "A modular, GPU-accelerated speech-to-speech pipeline combining ASR, streaming LLM inference, and TTS for low-latency, real-time voice interactions.",
   },
   {
-    name: "911 Call Data Analysis and Visualization",
-    url: "https://github.com/kyeremehS/911-Calls-Project",
+    name: "Transformer Encoder",
+    url: "https://github.com/kyeremehS/transformer-encoder",
     description:
-      "Analyzed 911 call data to uncover emergency response insights. Cleaned data with Pandas and created visualizations with Matplotlib and Seaborn for stakeholder decision-making.",
+      "A PyTorch implementation comparing Layer Normalization and Dynamic Tanh (DyT) in Transformer encoders, with controlled multi-seed experiments on AG News.",
   },
   {
-    name: "Urban Mart Food Inventory Analysis",
-    url: "#",
+    name: "Warden",
+    url: "https://github.com/kyeremehS/warden",
     description:
-      "Built comprehensive Power BI dashboards for inventory analysis. Used PowerQuery for data preprocessing and DAX for calculated columns and measures.",
+      "AI security agents that detect threats, test defences, and respond to attacks, with guardrails on what they're allowed to do.",
+  },
+  {
+    name: "ScienceLab",
+    url: "https://github.com/kyeremehS/scienceLab",
+    live: "https://science-lab-rosy.vercel.app",
+    description:
+      "An interactive STEM learning platform where students conduct guided experiments, record observations, and receive AI-assisted learning support.",
+  },
+  {
+    name: "ClientOps Agent",
+    url: "https://github.com/kyeremehS/clientops-agent",
+    description:
+      "An AI-powered sales lead qualification agent that researches companies, evaluates automation opportunities, and requires human approval before taking external actions.",
   },
 ];
 
-export const blog = [
-  {
-    title: "Introduction to Machine Learning",
-    url: "#",
-  },
-  {
-    title: "Data Engineering Best Practices",
-    url: "#",
-  },
-  {
-    title: "Building Scalable ML Systems",
-    url: "#",
-  },
-];
+// Add posts here when available; the Blog section stays hidden while empty.
+export const blog = [];
+
+export const resume = {
+  url: "/samuelaffumkyeremehcv.pdf",
+  label: "cv",
+};
 
 export const education = {
   institution: "Kwame Nkrumah University of Science and Technology",
@@ -164,24 +160,4 @@ export const timeline = [
   },
 ];
 
-// Resume/CV configuration
-export const resume = {
-  fileName: "Samuel_Kyeremeh_Resume.pdf",
-  // You can use a direct link to your resume hosted on Google Drive, Dropbox, or your own server
-  // For Google Drive: Use the format "https://drive.google.com/uc?export=download&id=YOUR_FILE_ID"
-  url: "/resume.pdf", // Place your resume.pdf in the public folder
-  lastUpdated: "2025",
-};
 
-// Contact form configuration
-export const contactConfig = {
-  // Option 1: Use Formspree (free tier available) - Replace with your form ID
-  formspreeId: "YOUR_FORMSPREE_ID", // Get one at https://formspree.io
-  // Option 2: Use EmailJS - Replace with your credentials
-  // emailjsServiceId: "YOUR_SERVICE_ID",
-  // emailjsTemplateId: "YOUR_TEMPLATE_ID",
-  // emailjsPublicKey: "YOUR_PUBLIC_KEY",
-  successMessage: "Thanks for reaching out! I'll get back to you soon.",
-  errorMessage:
-    "Oops! Something went wrong. Please try again or email me directly.",
-};

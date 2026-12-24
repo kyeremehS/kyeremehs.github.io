@@ -8,6 +8,7 @@ import {
   skills,
   projects,
   blog,
+  resume,
   education,
 } from "./data";
 
@@ -149,11 +150,20 @@ function App() {
                     variants={fadeInItem}
                     style={{ marginBottom: "6px" }}
                   >
-                    {item.title} {item.prefix && item.prefix}
-                    {!item.prefix && "with "}
-                    <a href={item.url} style={linkStyle}>
-                      {item.collaborator}
-                    </a>
+                    {item.title}
+                    {item.url && (
+                      <>
+                        {" — "}
+                        <a
+                          href={item.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={linkStyle}
+                        >
+                          {item.linkText || "link"}
+                        </a>
+                      </>
+                    )}
                   </motion.li>
                 ))}
               </motion.ul>
@@ -228,7 +238,10 @@ function App() {
                     variants={fadeInItem}
                     style={{ marginBottom: "6px" }}
                   >
-                    <a href={project.url} style={linkStyle}>
+                    <a
+                      href={project.live || project.url}
+                      style={linkStyle}
+                    >
                       {project.name}
                     </a>{" "}
                     - {project.description}
@@ -240,6 +253,7 @@ function App() {
         </motion.section>
 
         {/* Blog Section */}
+        {blog.length > 0 && (
         <motion.section
           initial="hidden"
           whileInView="visible"
@@ -276,6 +290,7 @@ function App() {
             </li>
           </ul>
         </motion.section>
+        )}
 
         {/* Education Section */}
         <motion.section
@@ -317,19 +332,6 @@ function App() {
           <p>{personalInfo.bio}</p>
         </motion.section>
 
-        {/* Current Work */}
-        <motion.section
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          variants={fadeInUp}
-          style={{ marginBottom: "32px" }}
-        >
-          <p style={{ color: theme.secondaryText }}>
-            {personalInfo.currentWork}
-          </p>
-        </motion.section>
-
         {/* Footer/Contact */}
         <motion.footer
           initial="hidden"
@@ -367,6 +369,16 @@ function App() {
               whileTap={{ scale: 0.95 }}
             >
               twitter
+            </motion.a>{" "}
+            <motion.a
+              href={resume.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={linkStyle}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              {resume.label}
             </motion.a>
           </div>
           <div>
