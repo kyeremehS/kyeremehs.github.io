@@ -15,6 +15,12 @@ export const socialLinks = {
 
 export const stints = [
   {
+    role: "product manager",
+    company: "@krabtech innovations",
+    url: "https://www.linkedin.com/company/krabtech-innovations/",
+    description: "self-employed",
+  },
+  {
     role: "research engineer",
     company: "@gigsama",
     url: "https://gigsama.com",
