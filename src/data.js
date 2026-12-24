@@ -10,7 +10,7 @@ export const personalInfo = {
 export const socialLinks = {
   github: "https://github.com/kyeremehS",
   linkedin: "https://www.linkedin.com/in/samuelkyeremeh/",
-  twitter: "https://twitter.com/samuelkyeremeh",
+  twitter: "https://x.com/henvxi",
 };
 
 export const stints = [

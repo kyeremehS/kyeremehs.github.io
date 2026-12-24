@@ -368,7 +368,7 @@ function App() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              twitter
+              x
             </motion.a>{" "}
             <motion.a
               href={resume.url}
