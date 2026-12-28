@@ -79,7 +79,7 @@ function BlogApp() {
             <span style={{ color: theme.secondaryText }}>/ blog</span>
           </h1>
           <p style={{ color: theme.secondaryText }}>
-            technical writing on ai security
+            notes on evals and ai security
           </p>
         </motion.header>
 
