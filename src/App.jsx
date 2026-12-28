@@ -51,13 +51,59 @@ const theme = {
 
 const linkStyle = { color: theme.link, textDecoration: "underline" };
 
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(
+    () => window.matchMedia("(max-width: 640px)").matches
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 640px)");
+    const onChange = (e) => setIsMobile(e.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  return isMobile;
+}
+
+// On phones, section bodies collapse behind a [+] toggle to keep the page
+// short; on desktop everything stays expanded.
+function SectionToggle({ isMobile, open, onToggle, children }) {
+  if (!isMobile) {
+    return <>{children}</>;
+  }
+  return (
+    <button
+      onClick={onToggle}
+      style={{
+        background: "none",
+        border: "none",
+        padding: 0,
+        font: "inherit",
+        color: "inherit",
+        cursor: "pointer",
+        textAlign: "left",
+      }}
+    >
+      {children}{" "}
+      <span style={{ color: theme.secondaryText }}>{open ? "[−]" : "[+]"}</span>
+    </button>
+  );
+}
+
 function App() {
   const [isVisible, setIsVisible] = useState(false);
+  const isMobile = useIsMobile();
+  const [openSections, setOpenSections] = useState({});
 
   useEffect(() => {
     const timer = setTimeout(() => setIsVisible(true), 0);
     return () => clearTimeout(timer);
   }, []);
+
+  const toggleSection = (key) =>
+    setOpenSections((s) => ({ ...s, [key]: !s[key] }));
+  const sectionOpen = (key) => (isMobile ? !!openSections[key] : true);
 
   return (
     <div
@@ -74,7 +120,7 @@ function App() {
         style={{
           maxWidth: "800px",
           margin: "0 auto",
-          padding: "60px 40px",
+          padding: isMobile ? "32px 20px" : "60px 40px",
           position: "relative",
         }}
       >
@@ -105,7 +151,16 @@ function App() {
           variants={fadeInUp}
           style={{ marginBottom: "32px" }}
         >
-          <h2 style={{ fontSize: "16px", marginBottom: "16px" }}>Stints:</h2>
+          <h2 style={{ fontSize: "16px", marginBottom: "16px" }}>
+            <SectionToggle
+              isMobile={isMobile}
+              open={sectionOpen("stints")}
+              onToggle={() => toggleSection("stints")}
+            >
+              Stints:
+            </SectionToggle>
+          </h2>
+          {sectionOpen("stints") && (
           <motion.ul
             variants={staggerContainer}
             initial="hidden"
@@ -168,6 +223,7 @@ function App() {
               </motion.ul>
             </motion.li>
           </motion.ul>
+          )}
         </motion.section>
 
         {/* Skills Section */}
@@ -180,7 +236,14 @@ function App() {
         >
           <ul style={{ listStyleType: "disc", paddingLeft: "24px" }}>
             <li style={{ marginBottom: "6px" }}>
-              Skills
+              <SectionToggle
+                isMobile={isMobile}
+                open={sectionOpen("skills")}
+                onToggle={() => toggleSection("skills")}
+              >
+                Skills
+              </SectionToggle>
+              {sectionOpen("skills") && (
               <motion.ul
                 variants={staggerContainer}
                 initial="hidden"
@@ -205,6 +268,7 @@ function App() {
                   </motion.li>
                 ))}
               </motion.ul>
+              )}
             </li>
           </ul>
         </motion.section>
@@ -219,7 +283,14 @@ function App() {
         >
           <ul style={{ listStyleType: "disc", paddingLeft: "24px" }}>
             <li style={{ marginBottom: "6px" }}>
-              Projects
+              <SectionToggle
+                isMobile={isMobile}
+                open={sectionOpen("projects")}
+                onToggle={() => toggleSection("projects")}
+              >
+                Projects
+              </SectionToggle>
+              {sectionOpen("projects") && (
               <motion.ul
                 variants={staggerContainer}
                 initial="hidden"
@@ -263,6 +334,7 @@ function App() {
                   </motion.li>
                 ))}
               </motion.ul>
+              )}
             </li>
           </ul>
         </motion.section>
@@ -278,7 +350,14 @@ function App() {
         >
           <ul style={{ listStyleType: "disc", paddingLeft: "24px" }}>
             <li style={{ marginBottom: "6px" }}>
-              Blog
+              <SectionToggle
+                isMobile={isMobile}
+                open={sectionOpen("blog")}
+                onToggle={() => toggleSection("blog")}
+              >
+                Blog
+              </SectionToggle>
+              {sectionOpen("blog") && (
               <motion.ul
                 variants={staggerContainer}
                 initial="hidden"
@@ -302,6 +381,7 @@ function App() {
                   </motion.li>
                 ))}
               </motion.ul>
+              )}
             </li>
           </ul>
         </motion.section>
@@ -317,7 +397,14 @@ function App() {
         >
           <ul style={{ listStyleType: "disc", paddingLeft: "24px" }}>
             <li style={{ marginBottom: "6px" }}>
-              Education
+              <SectionToggle
+                isMobile={isMobile}
+                open={sectionOpen("education")}
+                onToggle={() => toggleSection("education")}
+              >
+                Education
+              </SectionToggle>
+              {sectionOpen("education") && (
               <motion.ul
                 variants={staggerContainer}
                 initial="hidden"
@@ -350,6 +437,7 @@ function App() {
                   </motion.li>
                 ))}
               </motion.ul>
+              )}
             </li>
           </ul>
         </motion.section>
