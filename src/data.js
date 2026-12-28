@@ -67,8 +67,7 @@ export const skills = [
   },
   {
     category: "data analytics",
-    items:
-      "Data Visualization, Data Integrity, Data Presentation, Data Analysis, Data Collection, Data Aggregation, Power BI, Microsoft Excel",
+    items: "Power BI, Microsoft Excel, Data Visualization",
   },
 ];
 
