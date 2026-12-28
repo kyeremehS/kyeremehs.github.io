@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, rm } from 'node:fs/promises';
+import { cp, mkdir, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 
@@ -22,14 +22,9 @@ async function cleanGeneratedRootAssets() {
     return;
   }
 
-  const files = await readdir(rootAssetsDir);
-  const generatedPatterns = [/^index-.*\.(js|css)$/i, /^favicon-.*\.svg$/i];
-
-  await Promise.all(
-    files
-      .filter((file) => generatedPatterns.some((pattern) => pattern.test(file)))
-      .map((file) => rm(path.join(rootAssetsDir, file), { force: true }))
-  );
+  // assets/ only ever holds generated build output — wipe it entirely
+  // so stale hashed bundles never linger between deploys.
+  await rm(rootAssetsDir, { recursive: true, force: true });
 }
 
 async function syncDistToRoot() {
