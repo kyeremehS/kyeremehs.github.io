@@ -2,7 +2,7 @@
 
 export const personalInfo = {
   name: "samuel kyeremeh",
-  tagline: "research engineer, ml practitioner, builder",
+  tagline: "software engineer, ml practitioner, builder",
   email: "affum3331@gmail.com",
   bio: "building products, designing, scaling and learning.",
 };
@@ -21,7 +21,7 @@ export const stints = [
     description: "self-employed",
   },
   {
-    role: "research engineer",
+    role: "software engineer",
     company: "@gigsama",
     url: "https://gigsama.com",
     description: "applied ml research",
