@@ -151,16 +151,7 @@ function App() {
           variants={fadeInUp}
           style={{ marginBottom: "32px" }}
         >
-          <h2 style={{ fontSize: "16px", marginBottom: "16px" }}>
-            <SectionToggle
-              isMobile={isMobile}
-              open={sectionOpen("stints")}
-              onToggle={() => toggleSection("stints")}
-            >
-              Stints:
-            </SectionToggle>
-          </h2>
-          {sectionOpen("stints") && (
+          <h2 style={{ fontSize: "16px", marginBottom: "16px" }}>Stints:</h2>
           <motion.ul
             variants={staggerContainer}
             initial="hidden"
@@ -223,7 +214,6 @@ function App() {
               </motion.ul>
             </motion.li>
           </motion.ul>
-          )}
         </motion.section>
 
         {/* Skills Section */}
