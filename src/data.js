@@ -2,7 +2,7 @@
 
 export const personalInfo = {
   name: "samuel kyeremeh",
-  tagline: "software engineer, ml practitioner, builder",
+  tagline: "software engineer, builder",
   email: "affum3331@gmail.com",
   bio: "building products, designing, scaling and learning.",
 };
