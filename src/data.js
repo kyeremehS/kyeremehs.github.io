@@ -117,19 +117,33 @@ export const projects = [
 ];
 
 // Add posts here when available; the Blog section stays hidden while empty.
+// e.g. { title: "Prompt injection 101", url: "https://yourname.substack.com/p/prompt-injection-101" }
 export const blog = [];
+
+// Blog settings — your Substack profile URL shows on the blog page once set.
+export const blogConfig = {
+  substack: "",
+};
 
 export const resume = {
   url: "/samuelaffumkyeremehcv.pdf",
   label: "cv",
 };
 
-export const education = {
-  institution: "Kwame Nkrumah University of Science and Technology",
-  url: "https://knust.edu.gh",
-  degree: "Bachelor of Science - Computer Science",
-  period: "Jan 2022 - Sep 2025, Kumasi",
-};
+export const education = [
+  {
+    institution: "Kwame Nkrumah University of Science and Technology",
+    url: "https://knust.edu.gh",
+    degree: "MPhil Cybersecurity and Digital Forensics",
+    period: "2026 - present, Kumasi",
+  },
+  {
+    institution: "Kwame Nkrumah University of Science and Technology",
+    url: "https://knust.edu.gh",
+    degree: "BSc Computer Science",
+    period: "Jan 2022 - Sep 2025, Kumasi",
+  },
+];
 
 // Timeline/Journey data - Focus on KEY MILESTONES (not detailed job descriptions)
 // This complements Stints by showing the broader career progression

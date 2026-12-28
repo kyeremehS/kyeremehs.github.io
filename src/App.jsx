@@ -11,7 +11,6 @@ import {
   resume,
   education,
 } from "./data";
-
 // Animation variants for fade-in effect
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -232,7 +231,9 @@ function App() {
                   marginTop: "6px",
                 }}
               >
-                {projects.map((project, index) => (
+                {[...projects]
+                  .sort((a, b) => (a.wip ? 1 : 0) - (b.wip ? 1 : 0))
+                  .map((project, index) => (
                   <motion.li
                     key={index}
                     variants={fadeInItem}
@@ -317,20 +318,38 @@ function App() {
           <ul style={{ listStyleType: "disc", paddingLeft: "24px" }}>
             <li style={{ marginBottom: "6px" }}>
               Education
-              <div style={{ marginLeft: "24px", marginTop: "6px" }}>
-                <a
-                  href={education.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={linkStyle}
-                >
-                  {education.institution}
-                </a>
-                <p style={{ marginTop: "2px", color: theme.secondaryText }}>
-                  {education.degree}
-                </p>
-                <p style={{ color: theme.secondaryText }}>{education.period}</p>
-              </div>
+              <motion.ul
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                style={{
+                  listStyleType: "circle",
+                  paddingLeft: "24px",
+                  marginTop: "6px",
+                }}
+              >
+                {education.map((ed, index) => (
+                  <motion.li
+                    key={index}
+                    variants={fadeInItem}
+                    style={{ marginBottom: "6px" }}
+                  >
+                    <a
+                      href={ed.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={linkStyle}
+                    >
+                      {ed.institution}
+                    </a>
+                    <p style={{ marginTop: "2px", color: theme.secondaryText }}>
+                      {ed.degree}
+                    </p>
+                    <p style={{ color: theme.secondaryText }}>{ed.period}</p>
+                  </motion.li>
+                ))}
+              </motion.ul>
             </li>
           </ul>
         </motion.section>
@@ -383,6 +402,14 @@ function App() {
               whileTap={{ scale: 0.95 }}
             >
               x
+            </motion.a>{" "}
+            <motion.a
+              href="/blog.html"
+              style={linkStyle}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              blog
             </motion.a>{" "}
             <motion.a
               href={resume.url}

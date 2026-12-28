@@ -8,6 +8,8 @@ const rootAssetsDir = path.join(rootDir, 'assets');
 const distAssetsDir = path.join(distDir, 'assets');
 const distIndex = path.join(distDir, 'index.html');
 const rootIndex = path.join(rootDir, 'index.html');
+const distBlog = path.join(distDir, 'blog.html');
+const rootBlog = path.join(rootDir, 'blog.html');
 
 async function ensureBuildExists() {
   if (!existsSync(distDir) || !existsSync(distIndex)) {
@@ -37,6 +39,10 @@ async function syncDistToRoot() {
 
   await cp(distAssetsDir, rootAssetsDir, { recursive: true, force: true });
   await cp(distIndex, rootIndex, { force: true });
+
+  if (existsSync(distBlog)) {
+    await cp(distBlog, rootBlog, { force: true });
+  }
 
   console.log('Synced dist/index.html and dist/assets to root for main-branch Pages deployment.');
 }

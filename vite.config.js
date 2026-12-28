@@ -13,5 +13,11 @@ export default defineConfig({
   build: {
     outDir: path.resolve(rootDir, 'dist'),
     emptyOutDir: true,
+    rollupOptions: {
+      input: {
+        main: path.resolve(rootDir, 'src/index.html'),
+        blog: path.resolve(rootDir, 'src/blog.html'),
+      },
+    },
   },
 })
