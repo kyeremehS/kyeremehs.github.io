@@ -63,7 +63,7 @@ export const skills = [
   {
     category: "frameworks & tools",
     items:
-      "PyTorch, Sklearn, Machine Learning, Pandas, Seaborn, Matplotlib, Numpy, Jupyter Notebooks, Git, TRL, Unsloth, Hugging Face",
+      "PyTorch, vLLM, TRL, Unsloth, Hugging Face, Sklearn, Pandas, Numpy, Matplotlib, Seaborn, Jupyter Notebooks, Git",
   },
   {
     category: "data analytics",
