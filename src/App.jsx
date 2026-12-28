@@ -245,7 +245,18 @@ function App() {
                       {project.name}
                     </a>{" "}
                     {project.wip && (
-                      <span style={{ color: theme.secondaryText }}>[wip]</span>
+                      <span
+                        style={{
+                          backgroundColor: "#f59e0b",
+                          color: "#000000",
+                          padding: "1px 6px",
+                          borderRadius: "3px",
+                          fontWeight: "bold",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        [wip]
+                      </span>
                     )}{" "}
                     - {project.description}
                   </motion.li>
