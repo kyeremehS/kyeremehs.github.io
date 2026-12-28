@@ -244,6 +244,9 @@ function App() {
                     >
                       {project.name}
                     </a>{" "}
+                    {project.wip && (
+                      <span style={{ color: theme.secondaryText }}>[wip]</span>
+                    )}{" "}
                     - {project.description}
                   </motion.li>
                 ))}

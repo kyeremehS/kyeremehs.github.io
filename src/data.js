@@ -77,6 +77,7 @@ export const projects = [
     name: "Regulus",
     url: "https://github.com/kyeremehS/regulus",
     live: "https://regulus-woad.vercel.app/",
+    wip: true,
     description:
       "Regulus answers questions about Ghana tax and business regulation (for example, VAT registration, corporate income tax, company incorporation, and employer obligations).",
   },
@@ -96,6 +97,7 @@ export const projects = [
   {
     name: "Warden",
     url: "https://github.com/kyeremehS/warden",
+    wip: true,
     description:
       "AI security agents that detect threats, test defences, and respond to attacks, with guardrails on what they're allowed to do.",
   },
